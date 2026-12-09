@@ -1,0 +1,121 @@
+---
+title: "Epilepsy study"
+subtitle: "MATH70071 — Applied Statistics, 2026–2027"
+author: "06091716"
+date: ""
+output: pdf_document
+header-includes:
+  - \usepackage{amsmath}
+  - \usepackage{amsfonts}
+  - \usepackage{bbm}
+papersize: a4
+---
+
+I, [insert CID], certify that this assessed coursework is my own work, unless otherwise acknowledged, and includes no plagiarism. I have not discussed my coursework with anyone else except when seeking clarification with the module lecturer via email or on Ed forum. I have not shared any code underlying my coursework with anyone else prior to submission.
+
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE)
+```
+
+<!-- Replace the CID placeholders. Add your answers to questions before the
+     code appendix, creating headings and labelled R chunks as needed.
+     The code appendix and AI use statement are excluded from the page limit.
+     Keep this file in the same folder as epilepsy.csv. -->
+
+
+
+```{r survey inputs}
+# Data
+epilepsy_data <- read.csv("epilepsy.csv")
+t <- 1.5
+tao <- 2.3
+
+```
+# Question 1
+## Part(a)
+We decompose $\mathbb{P}(n|R,t,E)$ into Poisson and exponential components, and integrate over the unknown rate R: $$\mathbb{P}(n|R,t,E)=\int_{-\infty}^{\infty}\mathbb{P}(n| r,t,E)\mathbb{P}(r|R, E)dr$$ 
+$$\Longleftrightarrow\mathbb{P}(n|R,t,E)=\int_{-\infty}^{\infty}\frac{(rt)^ne^{-rt}}{n!}\mathbbm{1}(r>0)\frac{1}{R}e^{-\frac{r}{R}}dr$$
+$$\Longleftrightarrow\mathbb{P}(n|R,t,E)=\frac{t^n}{n!R}\int_{0}^{\infty}r^ne^{-r(t+\frac{1}{R})}dr$$
+The integral is the kernel of a $Gamma(r;n+1,t+\frac{1}{R})$ distribution, so it integrates to $\frac{\Gamma(n+1)}{(t+\frac{1}{R})^{n+1}}=\frac{n!}{(t+\frac{1}{R})^{n+1}}$. Thus, 
+$$\mathbb{P}(n|R,t,E)=\frac{t^n}{n!R}\frac{n!}{(t+\frac{1}{R})^{n+1}}=\frac{(Rt)^n}{(Rt+1)^{n+1}}$$
+
+## Part (b)
+ By Bayes rule we have that:
+$$\mathbb{P}(R|n_{1:M},t,E, K)\propto\mathbb{P}(n_{1:M}|R,t,E)\tilde{\pi}(R|K)$$
+Since the participants are treated as independent of each other, we treat the number of seizures recorded in the pre-treatment period (for each of the M participants who had a seizure recorded in this period) as independent of each other, given R, t and E. Since each $n_i$ is the number of seizures recorded in the pre-treatment period for a participant who had at least one seizure, we must also condition each probability on $n_i\geq1$. Thus we have that:
+$$\mathbb{P}(R|n_{1:M},t,E, K)\propto\prod\limits_{i=1}^{M}\mathbb{P}(n_{i}|R,t,E, n_i\geq 1)\tilde{\pi}(R|K)$$
+$$\Longleftrightarrow\mathbb{P}(R|n_{1:M},t,E, K)\propto\prod\limits_{i=1}^{M}\frac{\mathbbm{1}(1\leq n_i)\mathbb{P}(n_{i}|R,t,E)}{\mathbb{P}(n_i \geq 1|R,t,E)}\tilde{\pi}(R|K)$$
+Since $\mathbb{P}(n_i|R,t,E)=\frac{(Rt)^{n_i}}{(Rt+1)^{n_i+1}}$ is a geometric probability distribution with parameter $\frac{1}{(Rt+1)}$, we have that $\mathbb{P}(n_i \geq 1|R,t,E)=1-\mathbb{P}(n_i < 1|R,t,E)=\frac{Rt}{Rt+1}$. Thus:
+$${P}(R|n_{1:M},t,E, K)\propto\prod\limits_{i=1}^M\mathbbm{1}(1\leq n_i)\frac{(Rt)^{n_i-1}}{(Rt+1)^{n_i}}\frac{1}{R}\mathbbm{1}(R>0)$$
+Let us make the change of variables $z=f(R)=\frac{1}{Rt+1}$. Since f is bijective on $(0,\infty)\to(0, 1)$, we have:
+$$\mathbb{P}(z|n_{1:M},t,E, K)\propto |\frac{dR}{dz}|  \mathbb{P}(R|n_{1:M},t,E, K) \bigg|_{R=f^{-1}(z)}$$
+$$\Longleftrightarrow\mathbb{P}(z|n_{1:M},t,E, K)\propto \frac{1}{z^2t}\prod\limits_{i=1}^M\mathbbm{1}(1\leq n_i)z(1-z)^{n_i-1}\frac{zt}{1-z}\mathbbm{1}(\frac{1-z}{zt}>0)$$
+$$\Longleftrightarrow\mathbb{P}(z|n_{1:M},t,E, K)\propto \mathbbm{1}(1\leq n_i)z^{M-1}(1-z)^{\sum\limits_{i=1}^{M}n_i-   M-1}\mathbbm{1}(\frac{1-z}{zt}>0)$$
+Since $Rt>0$ we have that $z\in(0,1)$. Then, since $\frac{1-z}{zt}>0\quad\forall z\in(0,1)$, the above expression is the kernel of a Beta$(z; M, \sum\limits_{i=1}^{M}n_i-M)$ distribution, with every $n_i\geq 1$.
+Thus we have that, $${P}(z|n_{1:M},t,E, K)=\mathbbm{1}(0<z<1)\mathbbm{1}(1\leq n_i) \frac{1}{B(M-1, \sum\limits_{i=1}^{n}n_i)} z^{M-1}(1-z)^{\sum\limits_{i=1}^{M}n_i-M-1}$$ where B is the beta function, with $B(\alpha,\beta)=\frac{\Gamma(\alpha)\Gamma(\beta)}{\Gamma(\alpha+\beta)}$, and $\Gamma$ the Gamma function with $\Gamma(x)=\int_{0}^{\infty}t^{x-1}e^{-t}dt$.
+Now  we can apply the reverse change of variables $R=f^{-1}(z)=\frac{1-z}{zt}$, and since $f^{-1}$ is bijective on $(0,1)\to(0,\infty)$, we can derive
+$$\mathbb{P}(R|n_{1:M},t,E, K)=|\frac{dz}{dR}|  \mathbb{P}(z|n_{1:M},t,E, K) \bigg|_{z=f(R)}$$
+$$\Longleftrightarrow\mathbb{P}(R|n_{1:M},t,E, K)=\mathbbm{1}(R>0)\mathbbm{1}(1\leq n_i)\frac{1}{B(M, \sum\limits_{i=1}^{n}n_i-M)}t(\frac{1}{Rt+1})^{\sum\limits_{i=1}^{M}n_i}(Rt)^{\sum\limits_{i=1}^{M}n_i-M-1}$$ 
+CONSTRAINTS ON R
+```{r}
+### Q1(b)
+# Extract terms that contsitute R's posterior
+pre_treat_seizure_part <- epilepsy_data[epilepsy_data$n_before>0,]
+M <- as.numeric(nrow(pre_treat_seizure_part))
+total_pre_treat_seizures <-  as.numeric(colSums(pre_treat_seizure_part)[4])
+# Define R's posterior; transformed to logarithms to avoid underflow
+R_posterior <- function(R){
+  R_density <- exp(log(t)-lbeta(M,total_pre_treat_seizures-M)
+                   +(total_pre_treat_seizures)*(-log((R*t)     +1))+(total_pre_treat_seizures-M-1)*log(R*t))                                
+  return(R_density)
+}
+```
+
+```{r, fig.align="center", fig.width=4.8, fig.height=3.4}
+# Plot posterior density of R
+R_values <- seq(0, 15, by=0.001)
+plot(x=R, y=R_posterior(R_values), type= "l", xlab= "Popoulation rate: R", ylab = expression(p(R~"|"~list(n[1:m],t,E,K))))
+```
+
+## Part(c)
+We assume that K includes the assumption that $n\geq 1$, namely that we are deriving a posterior predictive distribution for samples from the same data generating process as the $n_{1:M}$ that we have observed. We do this because otherwise our histogram based model assessment would not be fair as we would be comparing a model for predicting the number of seizures recorded for an arbitrary epileptic participant with data on the number of seizures recorded for epileptic participants who had at least one seizure in the pre-treatment period. Given a rate R, n is independent of the data $n_{1:M}$ and prior knowledge K (except for the assumption that $n\geq 1$), so the posterior predictive distribution can be decomposed as $$\mathbb{P}(n|n_{1:M},t,E,  K)=\int_{-\infty}^{\infty}\mathbb{P}(n|R,t,E, n\geq 1)\mathbb{P}(R|n_{1:M},t,E, K)dR$$
+Thus, we can sample from $\mathbb{P}(n|n_{1:M},t,E, K)$ by sampling a rate R from $\mathbb{P}(R|n_{1:M},t,E, K)$, and then sampling a number n from $\mathbb{P}(n|R,t,E, n\geq 1)$ given this R. We can sample from $\mathbb{P}(R|n_{1:M},t,E, K)$ by sampling q from the Beta$(z; M, \sum\limits_{i=1}^{M}n_i-M)$ derived in 2(b), and converting $R=\frac{1-z}{zt}$. We then sample n from $\mathbb{P}(n|R,t,E, n\geq 1)=\mathbbm{1}(1\leq n)\frac{(Rt)^{n-1}}{(Rt)^n}$, which is a geometric distribution in the parametrisation defined on $1,2,...$ with parameter $\frac{1}{Rt}$
+
+``` {r}
+### Q1(c)
+# Sample z from beta distribution
+z <- matrix(nrow=1, ncol=100)
+for(i in 1:100){
+ z[,i] <- rbeta(1,M, total_pre_treat_seizures-M)
+}
+# Convert z to R
+R_samples <-  matrix(nrow=1, ncol=100)
+R_samples <- (1-z)/(z*t)
+# Sample n from geometric distribution
+posterior_pred_samples <- data.frame(nrow=1, ncol=100)
+for(i in 1:100)
+  {posterior_pred_samples[,i] <- rgeom(n=1,prob=(1/(R_samples[,i]*t))) +1}
+
+```
+
+```{r, fig.align='center'}
+library(ggplot2)
+n1_M <- as.data.frame(pre_treat_seizure_part$n_before)
+
+ggplot(pre_treat_seizure_part, aes(x=n_before))+ 
+  geom_histogram(binwidth=2, color="yellow", fill="yellow")+
+  labs(x="Number of seizures", y="Number of participants")
+  ggtitle("Samples from the posterior predictive over observed data")+
+  geom_point(posterior_pred_samples, mapping=aes(x="posterior_pred_samples", y=0), color="black")
+
+```
+# Question 2
+# Code appendix
+
+```{r appendix, ref.label=setdiff(knitr::all_labels(), c("setup", "appendix")), echo=TRUE, eval=FALSE}
+```
+
+# AI use statement
+
+[Describe your use of AI or state that you did not use generative AI in preparing this assignment.]
