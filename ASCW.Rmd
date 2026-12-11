@@ -9,6 +9,7 @@ header-includes:
   - \usepackage{amsfonts}
   - \usepackage{bbm}
 papersize: a4
+fontsize: 10pt
 ---
 
 I, [insert CID], certify that this assessed coursework is my own work, unless otherwise acknowledged, and includes no plagiarism. I have not discussed my coursework with anyone else except when seeking clarification with the module lecturer via email or on Ed forum. I have not shared any code underlying my coursework with anyone else prior to submission.
@@ -34,7 +35,7 @@ N <- as.numeric(nrow(epilepsy_data))
 ```
 # Question 1
 ## Part(a)
-We decompose $\mathbb{P}(n|R,t,E)$ into Poisson and exponential components, and integrate over the unknown rate R: $$\mathbb{P}(n|R,t,E)=\int_{-\infty}^{\infty}\mathbb{P}(n| r,t,E)\mathbb{P}(r|R, E)dr$$ 
+We decompose $\mathbb{P}(n|R,t,E)$ into Poisson and exponential components, and integrate over the individual rate r: $$\mathbb{P}(n|R,t,E)=\int_{-\infty}^{\infty}\mathbb{P}(n| r,t,E)\mathbb{P}(r|R, E)dr$$ 
 $$\Longleftrightarrow\mathbb{P}(n|R,t,E)=\int_{-\infty}^{\infty}\frac{(rt)^ne^{-rt}}{n!}\mathbbm{1}(r>0)\frac{1}{R}e^{-\frac{r}{R}}dr$$
 $$\Longleftrightarrow\mathbb{P}(n|R,t,E)=\frac{t^n}{n!R}\int_{0}^{\infty}r^ne^{-r(t+\frac{1}{R})}dr$$
 The integral is the kernel of a $Gamma(r;n+1,t+\frac{1}{R})$ distribution, so it integrates to $\frac{\Gamma(n+1)}{(t+\frac{1}{R})^{n+1}}=\frac{n!}{(t+\frac{1}{R})^{n+1}}$. Thus, 
@@ -53,11 +54,11 @@ $$\mathbb{P}(z|n_{1:M},t,E, K)\propto |\frac{dR}{dz}|  \mathbb{P}(R|n_{1:M},t,E,
 $$\Longleftrightarrow\mathbb{P}(z|n_{1:M},t,E, K)\propto \frac{1}{z^2t}\prod\limits_{i=1}^M\mathbbm{1}(1\leq n_i)z(1-z)^{n_i-1}\frac{zt}{1-z}\mathbbm{1}(\frac{1-z}{zt}>0)$$
 $$\Longleftrightarrow\mathbb{P}(z|n_{1:M},t,E, K)\propto \mathbbm{1}(1\leq n_i)z^{M-1}(1-z)^{\sum\limits_{i=1}^{M}n_i-   M-1}\mathbbm{1}(\frac{1-z}{zt}>0)$$
 Since $Rt>0$ we have that $z\in(0,1)$. Then, since $\frac{1-z}{zt}>0\quad\forall z\in(0,1)$, the above expression is the kernel of a Beta$(z; M, \sum\limits_{i=1}^{M}n_i-M)$ distribution, with every $n_i\geq 1$.
-Thus we have that, $${P}(z|n_{1:M},t,E, K)=\mathbbm{1}(0<z<1)\mathbbm{1}(1\leq n_i) \frac{1}{B(M-1, \sum\limits_{i=1}^{n}n_i)} z^{M-1}(1-z)^{\sum\limits_{i=1}^{M}n_i-M-1}$$ where B is the beta function, with $B(\alpha,\beta)=\frac{\Gamma(\alpha)\Gamma(\beta)}{\Gamma(\alpha+\beta)}$, and $\Gamma$ the Gamma function with $\Gamma(x)=\int_{0}^{\infty}t^{x-1}e^{-t}dt$.
+Thus we have that, $${P}(z|n_{1:M},t,E, K)=\mathbbm{1}(0<z<1)\mathbbm{1}(1\leq n_i) \frac{1}{B(M, \sum\limits_{i=1}^{n}n_i-M)} z^{M-1}(1-z)^{\sum\limits_{i=1}^{M}n_i-M-1}$$ where B is the beta function, with $B(\alpha,\beta)=\frac{\Gamma(\alpha)\Gamma(\beta)}{\Gamma(\alpha+\beta)}$, and $\Gamma$ the Gamma function with $\Gamma(x)=\int_{0}^{\infty}t^{x-1}e^{-t}dt$.
 Now  we can apply the reverse change of variables $R=f^{-1}(z)=\frac{1-z}{zt}$, and since $f^{-1}$ is bijective on $(0,1)\to(0,\infty)$, we can derive
 $$\mathbb{P}(R|n_{1:M},t,E, K)=|\frac{dz}{dR}|  \mathbb{P}(z|n_{1:M},t,E, K) \bigg|_{z=f(R)}$$
 $$\Longleftrightarrow\mathbb{P}(R|n_{1:M},t,E, K)=\mathbbm{1}(R>0)\mathbbm{1}(1\leq n_i)\frac{1}{B(M, \sum\limits_{i=1}^{n}n_i-M)}t(\frac{1}{Rt+1})^{\sum\limits_{i=1}^{M}n_i}(Rt)^{\sum\limits_{i=1}^{M}n_i-M-1}$$ 
-CONSTRAINTS ON R Finally, when plotting $p(R|n_{1:M},t,E, K)$, in order to avoid underflow issues with the Beta function, we apply a logarithm transformation to the pdf, compute all its constituent terms, and then exponentiate to reverse the transformation.
+When plotting $p(R|n_{1:M},t,E, K)$, in order to avoid underflow issues with the Beta function, we apply a logarithm transformation to the pdf, compute all its constituent terms, and then exponentiate to reverse the transformation.
 ```{r}
 ### Q1(b)
 set.seed(24)
@@ -67,8 +68,9 @@ M <- as.numeric(nrow(pre_treat_seizure_part))
 total_pre_treat_seizures <-  as.numeric(colSums(pre_treat_seizure_part)[4])
 # Define R's posterior; transformed to logarithms to avoid underflow
 R_posterior <- function(R){
-  R_density <- exp(log(t)-lbeta(M,total_pre_treat_seizures-M)
-                   +(total_pre_treat_seizures)*(-log((R*t)     +1))+(total_pre_treat_seizures-M-1)*log(R*t))                                
+  R_density <- exp(log(t)-lbeta(M,total_pre_treat_seizures-M)+
+  (total_pre_treat_seizures)*(-log((R*t)+1))+
+  (total_pre_treat_seizures-M-1)*log(R*t))                                
   return(R_density)
 }
 ```
@@ -78,12 +80,15 @@ R_posterior <- function(R){
 R_values <- seq(0, 15, by=0.001)
 plot(x=R_values, y=R_posterior(R_values), type= "l", 
      main= expression(p(R~"|"~list(n[1:m],t,E,K))), 
-     xlab= "Rate: R", ylab = "Probability Density" )
+     xlab= "R (seizures per year)", ylab = "Probability Density" )
 ```
+We summarise the constraints on R as follows:  $$\mathbb{E}[R|n_{1:M},t,E,K]=\frac{\sum\limits_{i=1}^{M}n_i-M}{t(M-1)}\approx8.209\enspace\text{per year}$$
+$$sd(R|n_{1:M},t,E,K)=\sqrt{\frac{(\sum\limits_{i=1}^{M}n_i-M)(\sum\limits_{i=1}^{M}n_i-1)}{(M-1)^2(M-2)t^2}}\approx0.529\enspace\text{per year}$$
+Since $p(R|n_{1:M},t,E,K)$ is unimodal and fairly close to normal, it is well summarised by its mean and standard deviation 
 
 ## Part(c)
 We assume that K includes the assumption that $n\geq 1$, namely that we are deriving a posterior predictive distribution for samples from the same data generating process as the $n_{1:M}$ that we have observed. We do this because otherwise our histogram based model assessment would not be fair as we would be comparing a model for predicting the number of seizures recorded for an arbitrary epileptic participant with data on the number of seizures recorded for epileptic participants who had at least one seizure in the pre-treatment period. Given a rate R, n is independent of the data $n_{1:M}$ and prior knowledge K (except for the assumption that $n\geq 1$), so the posterior predictive distribution can be decomposed as $$\mathbb{P}(n|n_{1:M},t,E,  K)=\int_{-\infty}^{\infty}\mathbb{P}(n|R,t,E, n\geq 1)\mathbb{P}(R|n_{1:M},t,E, K)dR$$
-Thus, we can sample from $\mathbb{P}(n|n_{1:M},t,E, K)$ by sampling a rate R from $\mathbb{P}(R|n_{1:M},t,E, K)$, and then sampling a number n from $\mathbb{P}(n|R,t,E, n\geq 1)$ given this R. We can sample from $\mathbb{P}(R|n_{1:M},t,E, K)$ by sampling q from the Beta$(z; M, \sum\limits_{i=1}^{M}n_i-M)$ derived in 2(b), and converting $R=\frac{1-z}{zt}$. We then sample n from $\mathbb{P}(n|R,t,E, n\geq 1)=\mathbbm{1}(1\leq n)\frac{(Rt)^{n-1}}{(Rt)^n}$, which is a geometric distribution in the parametrisation defined on $1,2,...$ with parameter $\frac{1}{Rt}$
+Thus, we can sample from $\mathbb{P}(n|n_{1:M},t,E, K)$ by sampling a rate R from $\mathbb{P}(R|n_{1:M},t,E, K)$, and then sampling a number n from $\mathbb{P}(n|R,t,E, n\geq 1)$ given this R. We can sample from $\mathbb{P}(R|n_{1:M},t,E, K)$ by sampling q from the Beta$(z; M, \sum\limits_{i=1}^{M}n_i-M)$ derived in 1(b), and converting $R=\frac{1-z}{zt}$. We then sample n from $\mathbb{P}(n|R,t,E, n\geq 1)=\mathbbm{1}(1\leq n)\frac{(Rt)^{n-1}}{(Rt+1)^n}$, which is a geometric distribution in the parametrisation defined on $1,2,...$ with parameter $\frac{1}{Rt+1}$
 
 ``` {r}
 ### Q1(c)
@@ -104,37 +109,38 @@ for(i in 1:100)
 
 ```
 
-```{r, fig.align='center'}
+```{r, fig.align='center', fig.width=6.2, fig.height=3}
 library(ggplot2)
 
 ggplot(pre_treat_seizure_part, aes(x=n_before))+ 
  geom_histogram(binwidth=1, color="yellow", fill="yellow")+
  labs(x="Number of seizures", y="Number of participants")+
- ggtitle("Samples from the posterior 
-         predictive over histogram of observed data")+
+ggtitle("Samples from the posterior predictive over histogram of observed data")+
  geom_point(posterior_pred_samples, 
             mapping=aes(x=samples, y=0), color="black", alpha=0.5)
 
 ```
-The plot of draws from the posterior predictive distribution $\mathbb{P}(n|n_{1:M}, t, E, K)$ over the histogram if observed data $n_{1:M}$ indicates that the the exponential+Poisson combination is a good model for this dataset, as the samples from the posterior predictive distribution derived using this model are most prevalent at values where the histogram is tall, namely seizure numbers that occur frequently in the dataset $n_{1:M}$
+The plot of draws from the posterior predictive distribution $\mathbb{P}(n|n_{1:M}, t, E, K)$ over the histogram of observed data $n_{1:M}$ indicates that the exponential+Poisson combination is a good model for this dataset, as the samples from the posterior predictive distribution derived using this model are most prevalent at values where the histogram is tall, namely seizure numbers that occur frequently in the dataset $n_{1:M}$
 
 # Question 2
 ## Part(a)
 By Bayes rule we have that $$p(f|M,N,K)\propto p(M|N,f,K)\pi(f|K)$$
 Under this modelling assumption, having had no seizures in the pre-treatment period is equivalent to not having epilepsy, and having had at least one seizure in the pretreatment period is equivalent to having epilepsy. Thus, we can model $p(M|N,f,K)= \text{Binom}(M;N,f)$. Thus, we have that: 
 $$p(f|M,N,K)\propto \mathbbm{1}(0 \leq M \leq N){N \choose M}f^M(1-f)^{N-M}\mathbbm{1}(0 \leq f \leq 1)$$
-$$\Longleftrightarrow p(f|M,N,K)\propto f^M(1-f)^{N-M}\mathbbm{1}(0 \leq f \leq 1)$$ 
-This is the kernel of a Beta(f;M+1, N-M+1) distribution, so $p(f|M,N,K)\sim$ Beta(f;M+1, N-M+1).
-CONSTRAINTS ON F
+$$\Longleftrightarrow p(f|M,N,K)\propto f^M(1-f)^{N-M}\mathbbm{1}(0 \leq f \leq 1)$$
+This is the kernel of a Beta(f;M+1, N-M+1) distribution, so $p(f|M,N,K)= Beta(f;M+1, N-M+1)$.
+
 ```{r, fig.align='center', fig.width=5.2, fig.height=3.4}
 ### Q2(a)
 # Plot posterior density of f
 beta_values <- seq(0,0.02, by=0.0001)
 plot(x=beta_values, y=dbeta(beta_values, M+1, N-M+1), type = "l",
-     main= "p(f|M,N,K)", xlab="Fraction with epilepsy: f", 
+     main= "p(f|M,N,K)", xlab="f (fraction with epilepsy)", 
      ylab= "Probability density")
                    
 ```
+We summarise the constraints on f with $$\mathbb{E}[f|M,N,K]=\frac{M+1}{N+2}\approx1.35\%\ $$
+$$sd(f|M,N,K,R_0,t)=\sqrt{\frac{(M+1)(N-M+1)}{(N+2)^2(N+3)}}\approx0.08\%\ $$ Since $p(f|M,N,K, R_0,t)$ is unimodal and fairly close to normal, it is well summarised by its mean and standard deviation.
 
 ## Part(b)
 We now must include the possibility that a participant has epilepsy, but did not have a seizure in the pre-treatment period, in our model. Let $$e_{0}=\mathbb{P}(n\geq 1|R_0,t,E)=1-\mathbb{P}(n=0|R_0,t,E)=1-\frac{(R_0t)^0}{(R_0t+1)^{1}}=\frac{R_0t}{1+R_0t}\approx 0.917$$ be the probability of a participant with epilepsy having a seizure recorded in the pre-treatment period. By the law of total probability, participant's probability of having a seizure is given by $\mathbb{P}(n\geq 1|R_0,t)=fe_0+(1-f)0=fe_0$. Thus, we model $p(M|N,f, R_0,t, K)=\text{Binom}(M;N,fe_0)$. By Bayes rule  this model gives that $$p(f|M,N,R_0,t,K)\propto \mathbbm{1}(0 \leq M \leq N){N \choose M}(fe_0)^M(1-fe_0)^{N-M}\mathbbm{1}(0 \leq f \leq 1)$$ 
@@ -146,8 +152,8 @@ $$\Longleftrightarrow p(w|M,N,R_0,t,K)\propto (w)^M(1-w)^{N-M}\mathbbm{1}(0 \leq
 This is the kernel of a Beta$(w;M+1, N-M+1)$ distribution restricted to the interval $[0,e_0]$. Thus we have that 
 $$p(w|M,N,R_0,t,K)=\frac{w^M(1-w)^{N-M}}{B(M+1,N-M+1)}\frac{\mathbbm{1}(0 \leq w\leq e_0)}{F_{\beta}(e_0)}$$ where $F_{\beta}:[0,1]\to [0,1]$ is the CDF of a Beta$(M+1,N-M+1)$ distribution. We now perform the reverse change of variables $g^{-1}(w)=\frac{w}{e_0}=f$, since $|\frac{dw}{df}|=e_0$ we have that 
 $$p(f|M,N,R_0,t,K)=\frac{e_0(fe_0)^M(1-fe_0)^{N-M}}{B(M+1,N-M+1)}\frac{\mathbbm{1}(0 \leq f\leq 1)}{F_{\beta}(e_0)}$$
-CONSTRAINTS ON f. As in our plot of $p(R|n_{1:M},t, E, K)$, in order to avoid underflow issues with the Beta function, we apply a logarithm transformation to the density, compute its constituent components, and then exponentiate to reverse the transformation.
-```{r, fig.align='center'}
+As in our plot of $p(R|n_{1:M},t, E, K)$, in order to avoid underflow issues with the Beta function, we apply a logarithm transformation to the density, compute its constituent components, and then exponentiate to reverse the transformation.
+```{r, fig.align='center', fig.width=5.2, fig.height=3.4}
 ### Q2(b)
 # Introduce assumed data
 R_0 <-7.4
@@ -161,9 +167,11 @@ f_R0_posterior <- function(f){
 # Plot posterior density of f
 f_R0_values <- seq(0,0.03,0.00001)
 plot(x=f_R0_values, y=f_R0_posterior(f_R0_values), type="l", 
-    xlab= "Fraction with epilepsy:f", ylab= "Probability density",
+    xlab= "f (fraction with epilepsy)", ylab= "Probability density",
     main= expression(p(f~"|"~list(M,N,R[0],t,E,K))))
 ```
+We summarise the constraints on f with $$\mathbb{E}[f|M,N,R_0,t,K]=\frac{M+1}{e_0(N+2)}\approx1.47\%\ $$
+$$sd(f|M,N,K)=\sqrt{\frac{(M+1)(N-M+1)}{(N+2)^2(N+3)e_0^2}}\approx0.09\%\ $$ Since p(f|M,N,K) is unimodal and fairly close to normal, it is well summarised by its mean and standard deviation.
 
 ## Part (c)
 By Bayes rule, we have that $p(f,R|n_{1:N},t,K)\propto\mathbb{P}(n_{1:N}|f, R,t,K)\tilde{\pi}(R|K)\tilde{\pi}(f|K)$
@@ -173,7 +181,7 @@ Consider that $$\mathbb{P}(n=0|f,R,t,K)=(\mathbb{P}(n=0|E,R,t,K)\mathbb{P}(E|f,K
 $$\Longleftrightarrow \mathbb{P}(n=0|f,R,t,K)=(\frac{1}{Rt+1})(f)+(1)(1-f)=1-\frac{fRt}{Rt+1}$$ The probability of someone without epilepsy having a seizure is 0, so we also have that $\mathbb{P}(n=n_i|f,R,t,K)=\mathbb{P}(E|f,K)\mathbb{P}(n=n_i|E,R,t,K)=(f)(\frac{(Rt)^{n_i}}{(Rt+1)^{n_i+1}})$
 Thus, we have that $$\mathbb{P}(n_{1:N}|f, R,t,K)=(1-\frac{fRt}{Rt+1})^{N-M}f^M\frac{(Rt)^{\sum\limits_{i=1}^{M}n_i}}{(Rt+1)^{\sum\limits _{i=1}^{M}n_i+M}}$$ Moreover, we have that $$p(f,R|n_{1:N},t,K)\propto(1-\frac{fRt}{Rt+1})^{N-M}f^M\frac{(Rt)^{\sum\limits_{i=1}^{M}n_i}}{(Rt+1)^{\sum\limits _{i=1}^{M}n_i+M}}\frac{\mathbbm{1}(R>0)}{R}\mathbbm{1}(0\leq f\leq 1)$$
 Thus the log unnormalised posterior density is given by $$[(N-M)log(1-\frac{fRt}{Rt+1})+Mlog(f)+\sum\limits _{i=1}^{M}n_ilog(Rt)-(\sum\limits _{i=1}^{M}n_i+M)log(Rt+1)-log(R)]\mathbbm{1}(R>0)\mathbbm{1}(0\leq f\leq 1)$$
-We can then use this function to sample from $p(f,R|n_{1:N},t,K)$. We select R=7.5, f=0.014 as our initialisation, based off of visually assessing the plots of the posterior distributions of $p(R|n_{1:M},t, E, K)$, $p(f|M,N,K)$ and $p(f|M,N,R_0,t,K)$; these posterior distributions were of course formulated using different assumptions to the joint distribution that we are now investigating, but we do not need to be overly rigorous with our choice of initialisation as the MCMC algorithm will converge to the target distribution for any sensible initialisation. From assessing traceplots of both samples from each parameter, it seems that this initialisation starts the chain in the target distribution for each parameter, so we do not discard any samples as burn-in
+We can then use this function to sample from $p(f,R|n_{1:N},t,K)$ using the metrop function from the mcmc package, which implements a Metropolis-Hastings sampler. We select R=7.5, f=0.014 as our initialisation, based off of visually assessing the plots of the posterior distributions of $p(R|n_{1:M},t, E, K)$, $p(f|M,N,K)$ and $p(f|M,N,R_0,t,K)$; these posterior distributions were of course formulated using different assumptions to the joint distribution that we are now investigating, but we do not need to be overly rigorous with our choice of initialisation as the MCMC algorithm will converge to the target distribution for any sensible initialisation. From assessing traceplots of both samples from each parameter, it seems that this initialisation starts the chain in the target distribution for each parameter, so we do not discard any samples as burn-in.
 
 ```{r}
 ### Q2(c)
@@ -199,13 +207,13 @@ params_initial <- c(7.5, 0.014)
 posterior <- metrop(obj=log_unnorm_post_fR,initial= params_initial, 
                     nbatch=100000, scale= c(1,0.001))
 # Extract samples of each parameter
-R_MCMC_samples <- as.data.frame(posterior$batch[,1])
-f_MCMC_samples <- as.data.frame(posterior$batch[,2])
+R_MCMC_samples <- posterior$batch[,1]
+f_MCMC_samples <- posterior$batch[,2]
 MCMC_sample_densities <- data.frame(n=numeric(100000))
 MCMC_sample_densities <- apply(posterior$batch, 1, log_unnorm_post_fR)
 # Derive quantiles
-thirtynine_quantile <- quantile(MCMC_sample_densities, prob=0.607)
-eightysix_quantile <- quantile(MCMC_sample_densities, prob=0.135)
+thirtynine_quantile <- quantile(MCMC_sample_densities, probs =0.607)
+eightysix_quantile <- quantile(MCMC_sample_densities, probs=0.135)
 # Design grid of R values to evaluate log unnormalised posterior over
 R_grid <-seq(min(R_MCMC_samples), max(R_MCMC_samples), length.out=1000)
 # Design grid of f values to evaluate log unnormalised posterior over
@@ -220,8 +228,41 @@ M*log(f)+ (total_pre_treat_seizures)*log(R*t)-
 }
 # Evaluate log unnormalised posterior density over combined (R,f) grid
 param_grid <- outer(X=R_grid, Y=f_grid, FUN= log_unnorm_post_fR_vec)
+```
 
+```{r fig.width=5.2, fig.height=4, fig.show="hold", out.width="49%"}
+# Contour plot
+contour(x=R_grid, xlab="R: mean seizure rate among epileptics", xlim= c(6,10), y=f_grid, 
+  ylab="f: proportion of population with epilepsy", 
+  ylim=c(0.0115,0.017), z= param_grid, 
+  levels=c(thirtynine_quantile,eightysix_quantile), 
+main= "86.5% and 39.3% quantiles of MH parameter samples", 
+labels=c("39.3%", "86.5%"))
+# Plot marginals as histogram
+hist(x = as.numeric(f_MCMC_samples), freq = FALSE ,xlab = "f: proportion of population with epilepsy", ylab= "Probability density", breaks=100 )
+abline(h=1, lty=2, col="red")
+# Marginal quantiles
+marginal_f_quantiles <- quantile(f_MCMC_samples, probs=c(0.1585,0.8415))
+marginal_f_median <- quantile(f_MCMC_samples, probs=0.5)
+mean_f_samples <- mean(f_MCMC_samples)
+```
+The dashed red line in our plot of $p(f,R|n_{1:N},t,K)$ displays the prior $\tilde{\pi}(f|K)=\mathbbm{1}(0\leq f\leq 1)$. One can tell from the height of the prior density relative to the height of the posterior density that the prior is dominated by the data in the posterior. Since we have not computed $p(f,R|n_{1:N},t,K)$ analytically, we cannot derive its constraints analytically. We will instead give quantiles of our MH samples of f. Since our earlier plots of the posterior of f under different assumptions have indicated that f is fairly close to normal, and for the sake of consistency with the contour plot, we give our central 68.3\% interval. We also give the median and mean of our MH samples of f. Thus the constraints on $p (f,R|n_{1:N},t,K)$ are summarised by $$\text{MH central  68.3\% interval}=[0.0143,0.0156],\quad \text{MH median}=0.0146,\quad\text{MH mean}=0.0146$$
 
+## Part(d)
+The expected number of participants in the control group that had 0 pre-treatment seizures that have at least one seizure post-treatment is given by the number of participants in the control group, times the population epilepsy rate, times the probability of someone with epilepsy not having a siezure in the pre-treament period but having one in the post-treatment period (since we have assumed that the seizure rate is constant for those in the control group) $$\mathbb{E}[\sum\limits_{i=1}^{N}\mathbbm{1}(\eta_i\geq 1)\mathbbm{1}(G_i=0)\mathbbm{1} (n_i=0)]=(\sum\limits_{i=1}^{N}\mathbbm{1}(G_i=0))(f)(\mathbb{P}(n=0, \eta\geq 1| E, R)$$
+$\mathbb{P}(n=0, \eta\geq 1| E, R)=\mathbb{P}(n=0| E, R)-\mathbb{P}(n=0, \eta= 1| E, R)=\frac{1}{1+Rt}-\frac{1}{1+R(T+\tau)}$
+So we have that $$\mathbb{E}[\sum\limits_{i=1}^{N}\mathbbm{1}(\eta_i\geq 1)\mathbbm{1}(G_i=0)\mathbbm{1} (n_i=0)]=9650f(\frac{1}{1+Rt}-\frac{1}{1+R(t+\tau)})$$
+Thus, the constraints in 2(a) predict $\mathbb{E}[\sum\limits_{i=1}^{N}\mathbbm{1}(\eta_i\geq 1)\mathbbm{1}(G_i=0)\mathbbm{1} (n_i=0)]=0$, by assumption. The constraints in 2(b), taking $R=R_0$ and the posterior mean $f\approx0.0147$ predicts $\mathbb{E}[\sum\limits_{i=1}^{N}\mathbbm{1}(\eta_i\geq 1)\mathbbm{1}(G_i=0)\mathbbm{1} (n_i=0)]\approx 6.9\pm2.6$. Here we derive our sd from $\sum\limits_{i=1}^{N}\mathbbm{1}(\eta_i\geq 1)\mathbbm{1}(G_i=0)\mathbbm{1} (n_i=0)=Binom(9650, f\mathbb{P}(n=0,\eta\ geq1))$, and  $f\mathbb{P}(n=0,\eta\ geq1)$ is fixed for fixed R and f. For the 2(c) we take the means of our MH samples from $p(f|n_{1:N},t,K)$ and $p(R|n_{1:N},t,K)$ as our constraints, which gives $f\approx0.0146$ and $R\approx 8.21$, where the sd is derived as in the case of 2(b). These constraints predict $\mathbb{E}[\sum\limits_{i=1}^{N}\mathbbm{1}(\eta_i\geq 1)\mathbbm{1}(G_i=0)\mathbbm{1} (n_i=0)]\approx 6.2\pm2.5$. In the data there are in fact 11 participants from the control group who have no seizures pre-treatment and at least one seizure post-treatment, so the constraints in 2(a) clearly model the data very poorly. In the case of the constraints from 2(b) and 2(c), 11 is within 2 standard deviations of each of their predictions, so they seem to predict the data reasonably well.
+```{r}
+### Q2(d)
+# Number of participants in control group
+n_control <- nrow(epilepsy_data[epilepsy_data$group==0,]) 
+
+# Means of samples 
+mean_R_samples <- mean(R_MCMC_samples)
+# Number of participants in control group that have a seizure post-treatment
+n_control_post_seizures <- nrow(epilepsy_data[epilepsy_data$group==0 
+                          &epilepsy_data$n_before==0&epilepsy_data$n_after>0,])
 ```
 # Code appendix
 

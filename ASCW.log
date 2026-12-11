@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.12.9)  10 DEC 2026 17:15
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.12.9)  11 DEC 2026 00:52
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -351,30 +351,30 @@ File: l3backend-pdftex.def 2026-12-02 L3 backend support: PDF output (pdfTeX)
 File: bkm-pdftex.def 2026-10-17 v1.33 bookmark driver for pdfTeX (HO)
 \BKM@id=\count318
 ))
-LaTeX Font Info:    Trying to load font information for T1+lmr on input line 122.
+LaTeX Font Info:    Trying to load font information for T1+lmr on input line 123.
 (c:/Users/lukeo/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/lm/t1lmr.fd
 File: t1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 ) (./ASCW.aux)
 \openout1 = `ASCW.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 122.
-LaTeX Font Info:    ... okay on input line 122.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 122.
-LaTeX Font Info:    ... okay on input line 122.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 122.
-LaTeX Font Info:    ... okay on input line 122.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 122.
-LaTeX Font Info:    ... okay on input line 122.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 122.
-LaTeX Font Info:    ... okay on input line 122.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 122.
-LaTeX Font Info:    ... okay on input line 122.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 122.
-LaTeX Font Info:    ... okay on input line 122.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 122.
-LaTeX Font Info:    ... okay on input line 122.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 122.
-LaTeX Font Info:    ... okay on input line 122.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 123.
+LaTeX Font Info:    ... okay on input line 123.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 123.
+LaTeX Font Info:    ... okay on input line 123.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 123.
+LaTeX Font Info:    ... okay on input line 123.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 123.
+LaTeX Font Info:    ... okay on input line 123.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 123.
+LaTeX Font Info:    ... okay on input line 123.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 123.
+LaTeX Font Info:    ... okay on input line 123.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 123.
+LaTeX Font Info:    ... okay on input line 123.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 123.
+LaTeX Font Info:    ... okay on input line 123.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 123.
+LaTeX Font Info:    ... okay on input line 123.
 (c:/Users/lukeo/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
 Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
 Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 485.
@@ -415,13 +415,13 @@ File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Live
 * \@reversemarginfalse
 * (1in=72.27pt=25.4mm, 1cm=28.453pt)
 
-LaTeX Info: Redefining \microtypecontext on input line 122.
-Package microtype Info: Applying patch `item' on input line 122.
-Package microtype Info: Applying patch `toc' on input line 122.
-Package microtype Info: Applying patch `eqnum' on input line 122.
-Package microtype Info: Applying patch `footnote' on input line 122.
-Package microtype Info: Applying patch `verbatim' on input line 122.
-LaTeX Info: Redefining \microtypesetup on input line 122.
+LaTeX Info: Redefining \microtypecontext on input line 123.
+Package microtype Info: Applying patch `item' on input line 123.
+Package microtype Info: Applying patch `toc' on input line 123.
+Package microtype Info: Applying patch `eqnum' on input line 123.
+Package microtype Info: Applying patch `footnote' on input line 123.
+Package microtype Info: Applying patch `verbatim' on input line 123.
+LaTeX Info: Redefining \microtypesetup on input line 123.
 Package microtype Info: Generating PDF output.
 Package microtype Info: Character protrusion enabled (level 2).
 Package microtype Info: Using protrusion set `basicmath'.
@@ -435,42 +435,42 @@ Package microtype Info: No adjustment of character kerning.
 (c:/Users/lukeo/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/microtype/mt-cmr.cfg
 File: mt-cmr.cfg 2013/05/19 v2.2 microtype config. file: Computer Modern Roman (RS)
 )
-Package hyperref Info: Link coloring OFF on input line 122.
-LaTeX Font Info:    Trying to load font information for OT1+lmr on input line 136.
+Package hyperref Info: Link coloring OFF on input line 123.
+LaTeX Font Info:    Trying to load font information for OT1+lmr on input line 137.
 (c:/Users/lukeo/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/lm/ot1lmr.fd
 File: ot1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
-LaTeX Font Info:    Trying to load font information for OML+lmm on input line 136.
+LaTeX Font Info:    Trying to load font information for OML+lmm on input line 137.
 (c:/Users/lukeo/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/lm/omllmm.fd
 File: omllmm.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
-LaTeX Font Info:    Trying to load font information for OMS+lmsy on input line 136.
+LaTeX Font Info:    Trying to load font information for OMS+lmsy on input line 137.
 (c:/Users/lukeo/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/lm/omslmsy.fd
 File: omslmsy.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
-LaTeX Font Info:    Trying to load font information for OMX+lmex on input line 136.
+LaTeX Font Info:    Trying to load font information for OMX+lmex on input line 137.
 (c:/Users/lukeo/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/lm/omxlmex.fd
 File: omxlmex.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <10> on input line 136.
+(Font)              <10> on input line 137.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <7> on input line 136.
+(Font)              <7> on input line 137.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <5> on input line 136.
-LaTeX Font Info:    Trying to load font information for U+msa on input line 136.
+(Font)              <5> on input line 137.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 137.
 (c:/Users/lukeo/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 ) (c:/Users/lukeo/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/microtype/mt-msa.cfg
 File: mt-msa.cfg 2006/02/04 v1.1 microtype config. file: AMS symbols (a) (RS)
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 136.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 137.
 (c:/Users/lukeo/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 ) (c:/Users/lukeo/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/microtype/mt-msb.cfg
 File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
 )
-LaTeX Font Info:    Trying to load font information for U+bbm on input line 139.
+LaTeX Font Info:    Trying to load font information for U+bbm on input line 140.
 (c:/Users/lukeo/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/bbm-macros/ubbm.fd
 File: ubbm.fd 1999/03/15 V 1.2 Font definition for bbm font - TH
 ) [1
@@ -479,101 +479,110 @@ File: ubbm.fd 1999/03/15 V 1.2 Font definition for bbm font - TH
 <ASCW_files/figure-latex/unnamed-chunk-2-1.pdf, id=27, 375.4025pt x 244.915pt>
 File: ASCW_files/figure-latex/unnamed-chunk-2-1.pdf Graphic file (type pdf)
 <use ASCW_files/figure-latex/unnamed-chunk-2-1.pdf>
-Package pdftex.def Info: ASCW_files/figure-latex/unnamed-chunk-2-1.pdf  used on input line 189.
+Package pdftex.def Info: ASCW_files/figure-latex/unnamed-chunk-2-1.pdf  used on input line 190.
 (pdftex.def)             Requested size: 375.40158pt x 244.91438pt.
 [2 <./ASCW_files/figure-latex/unnamed-chunk-2-1.pdf>]
-<ASCW_files/figure-latex/unnamed-chunk-4-1.pdf, id=39, 469.755pt x 325.215pt>
+<ASCW_files/figure-latex/unnamed-chunk-4-1.pdf, id=39, 447.6725pt x 216.81pt>
 File: ASCW_files/figure-latex/unnamed-chunk-4-1.pdf Graphic file (type pdf)
 <use ASCW_files/figure-latex/unnamed-chunk-4-1.pdf>
-Package pdftex.def Info: ASCW_files/figure-latex/unnamed-chunk-4-1.pdf  used on input line 215.
-(pdftex.def)             Requested size: 469.75386pt x 325.2142pt.
-
-Overfull \hbox (16.78596pt too wide) in paragraph at lines 215--215
- [] 
- []
-
+Package pdftex.def Info: ASCW_files/figure-latex/unnamed-chunk-4-1.pdf  used on input line 222.
+(pdftex.def)             Requested size: 447.6714pt x 216.80946pt.
 [3 <./ASCW_files/figure-latex/unnamed-chunk-4-1.pdf>]
 
 Package amsmath Warning: Foreign command \atopwithdelims;
 (amsmath)                \frac or \genfrac should be used instead
-(amsmath)                 on input line 235.
+(amsmath)                 on input line 242.
 
 <ASCW_files/figure-latex/unnamed-chunk-5-1.pdf, id=54, 375.4025pt x 244.915pt>
 File: ASCW_files/figure-latex/unnamed-chunk-5-1.pdf Graphic file (type pdf)
 <use ASCW_files/figure-latex/unnamed-chunk-5-1.pdf>
-Package pdftex.def Info: ASCW_files/figure-latex/unnamed-chunk-5-1.pdf  used on input line 240.
+Package pdftex.def Info: ASCW_files/figure-latex/unnamed-chunk-5-1.pdf  used on input line 247.
 (pdftex.def)             Requested size: 375.40158pt x 244.91438pt.
 [4 <./ASCW_files/figure-latex/unnamed-chunk-5-1.pdf>]
-<ASCW_files/figure-latex/unnamed-chunk-6-1.pdf, id=68, 469.755pt x 325.215pt>
+<ASCW_files/figure-latex/unnamed-chunk-6-1.pdf, id=68, 375.4025pt x 244.915pt>
 File: ASCW_files/figure-latex/unnamed-chunk-6-1.pdf Graphic file (type pdf)
 <use ASCW_files/figure-latex/unnamed-chunk-6-1.pdf>
-Package pdftex.def Info: ASCW_files/figure-latex/unnamed-chunk-6-1.pdf  used on input line 274.
-(pdftex.def)             Requested size: 469.75386pt x 325.2142pt.
-
-Overfull \hbox (16.78596pt too wide) in paragraph at lines 274--274
- [] 
- []
-
+Package pdftex.def Info: ASCW_files/figure-latex/unnamed-chunk-6-1.pdf  used on input line 287.
+(pdftex.def)             Requested size: 375.40158pt x 244.91438pt.
 [5 <./ASCW_files/figure-latex/unnamed-chunk-6-1.pdf>]
-Overfull \hbox (0.83575pt too wide) detected at line 295
+Overfull \hbox (0.83575pt too wide) detected at line 314
 \OT1/lmr/m/n/10 [(\OML/lmm/m/it/10 N \OMS/lmsy/m/n/10 ^^@ \OML/lmm/m/it/10 M\OT1/lmr/m/n/10 )\OML/lmm/m/it/10 log\OT1/lmr/m/n/10 (1 \OMS/lmsy/m/n/10 ^^@ []\OT1/lmr/m/n/10 ) + \OML/lmm/m/it/10 Mlog\OT1/lmr/m/n/10 (\OML/lmm/m/it/10 f\OT1/lmr/m/n/10 ) + [] \OML/lmm/m/it/10 n[]log\OT1/lmr/m/n/10 (\OML/lmm/m/it/10 Rt\OT1/lmr/m/n/10 ) \OMS/lmsy/m/n/10 ^^@ \OT1/lmr/m/n/10 ([] \OML/lmm/m/it/10 n[] \OT1/lmr/m/n/10 + \OML/lmm/m/it/10 M\OT1/lmr/m/n/10 )\OML/lmm/m/it/10 log\OT1/lmr/m/n/10 (\OML/lmm/m/it/10 Rt \OT1/lmr/m/n/10 + 1) \OMS/lmsy/m/n/10 ^^@ \OML/lmm/m/it/10 log\OT1/lmr/m/n/10 (\OML/lmm/m/it/10 R\OT1/lmr/m/n/10 )]\U/bbm/m/n/10 1\OT1/lmr/m/n/10 (\OML/lmm/m/it/10 R > \OT1/lmr/m/n/10 0)\U/bbm/m/n/10 1\OT1/lmr/m/n/10 (0 \OMS/lmsy/m/n/10 ^^T \OML/lmm/m/it/10 f \OMS/lmsy/m/n/10 ^^T \OT1/lmr/m/n/10 1)
  []
 
-<ASCW_files/figure-latex/unnamed-chunk-7-1.pdf, id=80, 469.755pt x 325.215pt>
-File: ASCW_files/figure-latex/unnamed-chunk-7-1.pdf Graphic file (type pdf)
-<use ASCW_files/figure-latex/unnamed-chunk-7-1.pdf>
-Package pdftex.def Info: ASCW_files/figure-latex/unnamed-chunk-7-1.pdf  used on input line 309.
-(pdftex.def)             Requested size: 469.75386pt x 325.2142pt.
+<ASCW_files/figure-latex/unnamed-chunk-8-1.pdf, id=79, 375.4025pt x 289.08pt>
+File: ASCW_files/figure-latex/unnamed-chunk-8-1.pdf Graphic file (type pdf)
+<use ASCW_files/figure-latex/unnamed-chunk-8-1.pdf>
+Package pdftex.def Info: ASCW_files/figure-latex/unnamed-chunk-8-1.pdf  used on input line 329.
+(pdftex.def)             Requested size: 221.95676pt x 170.92183pt.
+<ASCW_files/figure-latex/unnamed-chunk-8-2.pdf, id=80, 375.4025pt x 289.08pt>
+File: ASCW_files/figure-latex/unnamed-chunk-8-2.pdf Graphic file (type pdf)
+<use ASCW_files/figure-latex/unnamed-chunk-8-2.pdf>
+Package pdftex.def Info: ASCW_files/figure-latex/unnamed-chunk-8-2.pdf  used on input line 330.
+(pdftex.def)             Requested size: 221.95676pt x 170.92183pt.
 
-Underfull \hbox (badness 10000) in paragraph at lines 309--311
-[][]
+Underfull \hbox (badness 4036) in paragraph at lines 329--343
+[][] []
  []
 
-LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 313.
+[6 <./ASCW_files/figure-latex/unnamed-chunk-8-1.pdf> <./ASCW_files/figure-latex/unnamed-chunk-8-2.pdf>]
+LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 381.
 (c:/Users/lukeo/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/lm/t1lmtt.fd
 File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    Font shape `T1/lmtt/bx/n' in size <10> not available
-(Font)              Font shape `T1/lmtt/b/n' tried instead on input line 315.
+(Font)              Font shape `T1/lmtt/b/n' tried instead on input line 383.
 
 LaTeX Font Warning: Font shape `T1/lmtt/bx/it' in size <10> not available
-(Font)              Font shape `T1/lmtt/b/sl' tried instead on input line 319.
+(Font)              Font shape `T1/lmtt/b/sl' tried instead on input line 387.
 
-LaTeX Font Info:    Trying to load font information for TS1+lmtt on input line 321.
+LaTeX Font Info:    Trying to load font information for TS1+lmtt on input line 389.
 (c:/Users/lukeo/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/lm/ts1lmtt.fd
 File: ts1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
-Overfull \hbox (282.02997pt too wide) detected at line 328
-[]                   []\T1/lmtt/b/n/10 +[]\T1/lmtt/m/n/10 (total_pre_treat_seizures)[]\T1/lmtt/b/n/10 *[]\T1/lmtt/m/n/10 ([]\T1/lmtt/b/n/10 -[][]log[]\T1/lmtt/m/n/10 ((R[]\T1/lmtt/b/n/10 *[]\T1/lmtt/m/n/10 t)     []\T1/lmtt/b/n/10 +[][]\T1/lmtt/m/n/10 1[]))[]\T1/lmtt/b/n/10 +[]\T1/lmtt/m/n/10 (total_pre_treat_seizures[]\T1/lmtt/b/n/10 -[]\T1/lmtt/m/n/10 M[]-1[])[]\T1/lmtt/b/n/10 *[][]log[]\T1/lmtt/m/n/10 (R[]\T1/lmtt/b/n/10 *[]\T1/lmtt/m/n/10 t))                                 
- []
-
-[6 <./ASCW_files/figure-latex/unnamed-chunk-7-1.pdf>]
-Underfull \vbox (badness 10000) detected at line 408
+Overfull \hbox (14.28075pt too wide) detected at line 497
+[][]\T1/lmtt/b/n/10 contour[]\T1/lmtt/m/n/10 ([]x=[]R_grid, []xlab=[][]"R: mean seizure rate among epileptics"[], []xlim=[] []\T1/lmtt/b/n/10 c[]\T1/lmtt/m/n/10 ([]6[],[]10[]), []y=[]f_grid,  
  []
 
 
-Overfull \vbox (1.15363pt too high) detected at line 408
+Overfull \hbox (303.0299pt too wide) detected at line 504
+[][]\T1/lmtt/b/n/10 hist[]\T1/lmtt/m/n/10 ([]x =[] []\T1/lmtt/b/n/10 as.numeric[]\T1/lmtt/m/n/10 (f_MCMC_samples), []freq =[] []FALSE[] ,[]xlab =[] []"f: proportion of population with epilepsy"[], []ylab=[] []"Probability density"[], []breaks=[][]100[] ) 
  []
 
-[7{c:/Users/lukeo/AppData/Roaming/TinyTeX/texmf-dist/fonts/enc/dvips/lm/lm-ts1.enc}] [8] (./ASCW.aux)
+[7{c:/Users/lukeo/AppData/Roaming/TinyTeX/texmf-dist/fonts/enc/dvips/lm/lm-ts1.enc}]
+Underfull \vbox (badness 10000) detected at line 520
+ []
+
+
+Underfull \vbox (badness 10000) detected at line 520
+ []
+
+[8]
+Underfull \vbox (badness 10000) detected at line 520
+ []
+
+
+Underfull \vbox (badness 10000) detected at line 520
+ []
+
+[9] [10] (./ASCW.aux)
  ***********
 LaTeX2e <2026-11-01>
 L3 programming layer <2026-12-02>
  ***********
  ) 
 Here is how much of TeX's memory you used:
- 14009 strings out of 468808
- 226148 string characters out of 5448349
- 696517 words of memory out of 5000000
- 42920 multiletter control sequences out of 15000+600000
- 671003 words of font info for 115 fonts, out of 8000000 for 9000
+ 14102 strings out of 468808
+ 227932 string characters out of 5448349
+ 713897 words of memory out of 5000000
+ 42935 multiletter control sequences out of 15000+600000
+ 672248 words of font info for 130 fonts, out of 8000000 for 9000
  36 hyphenation exceptions out of 8191
  83i,6n,93p,1001b,505s stack positions out of 10000i,1000n,20000p,200000b,200000s
  <c:/Users/lukeo/AppData/Roaming/TinyTeX/texmf-var/fonts/pk/ljfour/public/bbm/bbm10.600pk><c:/Users/lukeo/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmbx12.pfb><c:/Users/lukeo/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmex10.pfb><c:/Users/lukeo/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmmi10.pfb><c:/Users/lukeo/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmmi5.pfb><c:/Users/lukeo/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmmi7.pfb><c:/Users/lukeo/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmr10.pfb><c:/Users/lukeo/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmr12.pfb><c:/Users/lukeo/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmr17.pfb><c:/Users/lukeo/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmr5.pfb><c:/Users/lukeo/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmr7.pfb><c:/Users/lukeo/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmsy10.pfb><c:/Users/lukeo/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmsy5.pfb><c:/Users/lukeo/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmsy7.pfb><c:/Users/lukeo/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmtk10.pfb><c:/Users/lukeo/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmtko10.pfb><c:/Users/lukeo/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmtt10.pfb><c:/Users/lukeo/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmtti10.pfb><c:/Users/lukeo/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
-Output written on ASCW.pdf (8 pages, 730035 bytes).
+Output written on ASCW.pdf (10 pages, 437346 bytes).
 PDF statistics:
- 342 PDF objects out of 1000 (max. 8388607)
- 280 compressed objects within 3 object streams
- 111 named destinations out of 1000 (max. 500000)
- 22626 words of extra memory for PDF output out of 24883 (max. 10000000)
+ 420 PDF objects out of 1000 (max. 8388607)
+ 353 compressed objects within 4 object streams
+ 159 named destinations out of 1000 (max. 500000)
+ 22647 words of extra memory for PDF output out of 24883 (max. 10000000)
 
