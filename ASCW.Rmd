@@ -282,20 +282,81 @@ The constraints on the regression parameters are given by $$\beta_0=0.958\pm0.86
 ### Q3(b)
 set.seed(24)
 # Compute r hat values 
-r_hat <- (pre_treat_seizure_part$n_before)/t
+glm_r_hat <- (pre_treat_seizure_part$n_before)/t
 # Define log tau offset
 tau_offset<- rep(log(tau),M)
 # Define GLM
-fit <- glm(n_after ~ log(r_hat)*group+log(age)+log(weight), 
+glm_fit <- glm(n_after ~ log(glm_r_hat)+group+log(glm_r_hat):group+log(age)+log(weight), 
            data=pre_treat_seizure_part, 
            family=poisson(link=log),
            offset= tau_offset)
 # Compute dispersion
-poisson_glm_dispersion <- deviance(fit)/df.residual(fit) 
+poisson_glm_dispersion <- deviance(glm_fit)/df.residual(glm_fit) 
           
 ```
 
+# Question 4
+## Part(a)
+Let $\lambda=\lfloor\lambda\rfloor+c$, with $c\in[0,1)$ and $\lambda\in(0,\infty)$. Let $Y_{1}, Y_{2},..., Y_{\lfloor\lambda\rfloor}\sim Pois(1)$ and $Z\sim Pois(c)$ be independent Poisson random variables. Since a sum of independent Poisson random variables is Poisson, with parameter given by the sum of the independent random variable's parameters, we have that $W=\sum\limits_{i=1}^{\lfloor\lambda\rfloor}Y_i+Z\sim Pois(\lambda)$. By the CLT we have that, for large values of $\lambda$, the sum $\sum\limits_{i=1}^{\lfloor\lambda\rfloor}Y_i$ is approximately $N(k;\lfloor\lambda\rfloor,\lfloor\lambda\rfloor)$ distributed, (the approximation is given by a simple rearrangement of the asymptotic form of the CLT). Moreover, no matter how large $\lambda$ gets, Z will always be O(1), because its mean and variance are $c\in[0,1)$. Thus, for large $\lambda$, the influence of Z upon the shape of the distribution of W will be negligible (and thus W will be approximately normal due to the influence of $\sum\limits_{i=1}^{\lfloor\lambda\rfloor}Y_i$), but it will still contribute a constant c to the mean and variance to give W a mean and variance of $\lfloor\lambda\rfloor+c=\lambda$. Thus, for large $\lambda$, W will be approximately $N(k;\lambda,\lambda)$ distributed i.e., $Pois(\lambda)$ will be approximately $N(\lambda,\lambda)$ distributed. By the known kernel of the normal distribution, this means that for large $\lambda$, the pmf of $Pois(k;\lambda)$ can be approximated for inference purposes by $Pois(k;\lambda)\propto \frac{1}{\lambda^\frac{1}{2}}e^{-\frac{1}{2\lambda}(k-\lambda)^2}$.
 
+## Part(b)
+Under our assumed exponential model for the rate, we have that $\eta_i|\rho_i\sim Pois(\rho_i\tau)$ so for large $\rho_i$ we can use our approximation from 4(a) $$p(\eta_i|\rho_i)\propto\frac{1}{(\rho_i\tau)^\frac{1}{2}}e^{-\frac{1}{2\rho_i\tau}(\eta_i-\rho_i\tau)^2}$$ Let us make the change of variables $f(\eta_i)=\frac{\eta_i}{\tau}=\hat{\rho_i}$. Since f is bijective and $|\frac{d\eta_i}{d\rho_i}|=\tau$ is constant we have that $$p(\hat{\rho_i}|\rho_i)\propto\frac{1}{(\rho_i\tau)^\frac{1}{2}}e^{-\frac{1}{2\rho_i\tau}(\hat{\rho_i}\tau-\rho_i\tau)^2}$$
+$$\Longleftrightarrow p(\hat{\rho_i}|\rho_i)\propto\frac{1}{(\frac{\rho_i}{\tau})^\frac{1}{2}}e^{-\frac{1}{2\frac{\rho_i}{\tau}}(\hat{\rho_i}-\rho_i)^2}$$
+This is the kernel of an $N(\rho_i;\hat{\rho_i},\frac{\rho_i}{\tau})=N(\rho_i;\hat{\rho_i},\frac{\rho_i}{\tau})$ distribution. Since $\mathbb{E}[\rho_i]=\rho_i$ and $sd(\hat{\rho_i})=\sqrt{\frac{\rho_i}{\tau}}$ we have that the relative error of $\hat{\rho}_i$ as an estimator of $\rho_i$ is $\frac{sd(\rho_i)}{\rho_i}=\frac{1}{\sqrt{\mathbb{E}[\eta_i]}}\approx\frac{1}{\sqrt{\eta_i}}$. Thus, we can approximate that the relative error of $\rho_i$ becomes very small for large $\eta_i$, and we assumed large $\eta_i$ in order to use our Normal Poisson approximation. Thus, it does not substantially change our approximation to replace the variance $\frac{\rho_i}{\tau}$ with the estimate $\frac{\hat{\rho_i}}{\tau}$. Thus, $$p(\hat{\rho_i}|\rho_i)\simeq N(\rho_i;\hat{\rho_i},\frac{\hat{\rho_i}}{\tau})$$
+
+## Part (c)
+
+4(c) Let S be the set of participants with both $n\geq10$ and $\eta\geq 10$. Fitting a linear model of the form $$\rho_i=\gamma_0+\gamma_1log(\hat{r}_i)+\gamma_2G+\gamma_3G(log(\hat{r}_i))+\gamma_4log(A)+\gamma_5log(W)$$
+on S involves finding coefficients $\gamma_{0:5}$ that maximise the log-likelihood $log(\prod\limits_{i\in S}p(\hat{\rho}_i|\rho_i))$, where $\hat{\rho}_i=\frac{\eta_i}{\tau}$ are our estimates of the post-treatment rate from the data. We can write the  log likelihood as this decomposed product over the elements in S because of the assumption of independence between participants, and hence of independence between the post-treatment seizure rates of participants. From question 4(b) we have that $p(\hat{\rho}_i|\rho_i)\simeq N(\hat{\rho}_i;\rho_i,\frac{\hat{\rho_i}}{\tau})$ so: $$log(\prod\limits_{i\in S}p(\hat{\rho}_i|\rho_i))=-\frac{1}{2}\sum\limits_{i\in S}\frac{\tau}{\hat{\rho}_i}(\hat{\rho}_i-\rho_i)^2-\frac{1}{2}\sum\limits_{i\in S}log(2\pi\frac{\hat{\rho_i}}{\tau})$$
+The second term is constant in $\rho_i$ and is thus not relevant to maximum likelihood estimation. Thus, we wish to find the $\gamma_{0:5}$ that minimise $\frac{1}{2}\sum\limits_{i\in S}\frac{\tau}{\hat{\rho}_i}(\hat{\rho}_i-\rho_i)^2$. This however, is simply weighted least squares, with weights $\frac{\tau}{\hat{\rho}_i}$. We can fit a linear model under weighted least squares using the weights argument of R's lm function.
+```{r, eval=FALSE}
+###Q4(c)
+set.seed
+# Extract datasets of participants with >10 seizures before and after treatment
+many_seizures <- epilepsy_data[epilepsy_data$n_before>=10 
+                          &epilepsy_data$n_after>=10,]
+# Compute rho hat for each element of the dataset
+rho_hat <- (many_seizures$n_after)/tau
+# Compute r hat for each element of the dataset
+lm_r_hat <- (many_seizures$n_before)/t
+# Compute weights for linear model
+lm_wghts <- tau/(rho_hat)
+# Define linear model
+lm_fit <- lm(rho_hat~log(lm_r_hat)+group+log(lm_r_hat):group+log(age)+log(weight), 
+            weights=lm_wghts, data=many_seizures)
+
+```
+
+Since our weights are the inverse of the variance that is posited by the model, if the model accurately captures the variance, each of the weighted residuals should have variance 1. Moreover, our residual variance, the variance computed over all of the weighted residuals should be close to 1. In our case, however, the residual standard error reported by lm() is 2.224, so we derived a residual variance of approximately 4.95. This indicates that the variance is almost 5 times the model's predicted variance. Since the weighted residuals are computed around data-fitted means, rather than means posited by the model, this means that the variance is almost 5 times larger than the mean, since if the variance and mean both grew by a factor of five together, then the smaller weights would be being computed around larger means, and the effect would cancel out. Thus, it seems that the variance=mean relationship of the Poisson model is not reasonable for this dataset. 
+
+## Part (d)
+Since the initial seizures are posited to occur randomly at a fixed rate, they are well-described by a Poisson random variable. Let us define the random variable $X\sim Pois(\frac{T\Gamma}{2})$, as the number of initial seizures that have occurred by time T. It is then straightforward that the total number of seizures that have occurred by time T is given by the random variable $Y=2X$. Thus, the probability of having $k\in\mathbb{N}$ total seizures is given by $$\mathbb{P}(Y=k|\Gamma, T,D)=\mathbb{P}(X=\frac{k}{2}|\Gamma, T,D)=\begin{cases}
+    \frac{e^{-\frac{T\Gamma}{2}}\frac{T\Gamma}{2}^{\frac{k}{2}}}{\frac{k}{2}!} & for\enspace k\enspace even\\
+    0 & for\enspace k\enspace odd
+\end{cases}$$
+Since for odd k we are evaluating the probability of a non-whole number value of seizures, which intuitively has probability 0, and has probability 0 under our Poisson model. The mean of the seizure numbers under this model is given by $\mathbb{E}[Y]=\mathbb{E}[2X]=2\mathbb{E}[X]=2(\frac{T\Gamma}{2})=T\Gamma$, and the variance of the seizure numbers under this model is given by $Var(Y)=Var(2X)=4Var(X)=4(\frac{T\Gamma}{2})=2T\Gamma$. Thus, the variance is twice the mean under this model.
+
+## Part (e)
+Let us adopt the double seizure model. Let $x_i\sim Pois(\frac{\rho_i\tau}{2})$ be the number of post-treatment initial seizures recorded for a participant i from the cohort of participants that had at least one seizure recorded pre-treatment. Then $\eta_i=2x_i$ gives the total number of post-treatment seizures recorded for that participant. Modelling X with a log link Poisson GLM yields $log(\mathbb{E}[X])=log(\rho\frac{\tau}{2})=log(\rho)+log(\frac{\tau}{2})$ . Since we have assumed that $log(\rho)=\beta_0+\beta_1log(r)+\beta_2 G+\beta_3 G (log(r))+\beta_4log(A)+\beta_5 log(W)$, we have that $$log(\mathbb{E}[X])-log(\frac{\tau}{2})=\beta_0+\beta_1log(r)+\beta_2 G+\beta_3 G (log(r))+\beta_4log(A)+\beta_5 log(W)$$. Thus we must amend our offset to $log(\frac{\tau}{2})$N and our target to $x_i$. Moreover, since $\frac{\eta_i}{2}\notin\mathbb{N}$ for odd $\eta_i$, we must transform our odd $\eta_i$ so that they are well defined counts under our target $x_i$. The most natural way to do this is to round $\frac{\eta_i}{2}$ to the nearest whole number for odd $\eta_i$; over all the odd numbers, this approach rounds as many numbers up as it does down, and thus is not systematically biased.
+
+```{r}
+### Q4(e)
+# Fit double seizure model glm
+set.seed(24)
+# Compute r hat values 
+glm_ds_r_hat <- (pre_treat_seizure_part$n_before)/t
+# Define log tau offset
+ds_tau_offset<- rep(log(tau/2),M)
+#Define double seizure model target
+ds_target <- round((pre_treat_seizure_part$n_after)/2)
+# Define GLM
+glm_ds_fit <- glm(ds_target ~ log(glm_ds_r_hat)+group+log(glm_ds_r_hat):group+log(age)+log(weight), 
+           data=pre_treat_seizure_part, 
+           family=poisson(link=log),
+           offset= ds_tau_offset)
+# Compute dispersion
+poisson_glm_ds_dispersion <- deviance(glm_ds_fit)/df.residual(glm_ds_fit) 
+```
 # Code appendix
 
 ```{r appendix, ref.label=setdiff(knitr::all_labels(), c("setup", "appendix")), echo=TRUE, eval=FALSE}

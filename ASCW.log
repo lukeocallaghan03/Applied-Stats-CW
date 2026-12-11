@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.12.9)  11 DEC 2026 04:24
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.12.9)  11 DEC 2026 10:53
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -529,64 +529,70 @@ Overfull \hbox (28.4417pt too wide) detected at line 416
 \OML/lmm/m/it/10 ^^L[] \OT1/lmr/m/n/10 = 0\OML/lmm/m/it/10 :\OT1/lmr/m/n/10 958 \OMS/lmsy/m/n/10 ^^F \OT1/lmr/m/n/10 0\OML/lmm/m/it/10 :\OT1/lmr/m/n/10 86\OML/lmm/m/it/10 ; ^^L[] \OT1/lmr/m/n/10 = 0\OML/lmm/m/it/10 :\OT1/lmr/m/n/10 855 \OMS/lmsy/m/n/10 ^^F \OT1/lmr/m/n/10 0\OML/lmm/m/it/10 :\OT1/lmr/m/n/10 021\OML/lmm/m/it/10 ; ^^L[] \OT1/lmr/m/n/10 = \OMS/lmsy/m/n/10 ^^@\OT1/lmr/m/n/10 0\OML/lmm/m/it/10 :\OT1/lmr/m/n/10 700 \OMS/lmsy/m/n/10 ^^F \OT1/lmr/m/n/10 0\OML/lmm/m/it/10 :\OT1/lmr/m/n/10 12\OML/lmm/m/it/10 ; ^^L[] \OT1/lmr/m/n/10 = \OMS/lmsy/m/n/10 ^^@\OT1/lmr/m/n/10 0\OML/lmm/m/it/10 :\OT1/lmr/m/n/10 007 \OMS/lmsy/m/n/10 ^^F \OT1/lmr/m/n/10 0\OML/lmm/m/it/10 :\OT1/lmr/m/n/10 05\OML/lmm/m/it/10 ; ^^L[] \OT1/lmr/m/n/10 = 0\OML/lmm/m/it/10 :\OT1/lmr/m/n/10 068 \OMS/lmsy/m/n/10 ^^F \OT1/lmr/m/n/10 0\OML/lmm/m/it/10 :\OT1/lmr/m/n/10 04\OML/lmm/m/it/10 ; ^^L[] \OT1/lmr/m/n/10 = \OMS/lmsy/m/n/10 ^^@\OT1/lmr/m/n/10 0\OML/lmm/m/it/10 :\OT1/lmr/m/n/10 202 \OMS/lmsy/m/n/10 ^^F \OT1/lmr/m/n/10 0\OML/lmm/m/it/10 :\OT1/lmr/m/n/10 09
  []
 
-LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 456.
+[8] [9]
+LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 594.
 (c:/Users/lukeo/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/lm/t1lmtt.fd
 File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    Font shape `T1/lmtt/bx/n' in size <10> not available
-(Font)              Font shape `T1/lmtt/b/n' tried instead on input line 458.
+(Font)              Font shape `T1/lmtt/b/n' tried instead on input line 596.
 
 LaTeX Font Warning: Font shape `T1/lmtt/bx/it' in size <10> not available
-(Font)              Font shape `T1/lmtt/b/sl' tried instead on input line 462.
+(Font)              Font shape `T1/lmtt/b/sl' tried instead on input line 600.
 
-LaTeX Font Info:    Trying to load font information for TS1+lmtt on input line 464.
+LaTeX Font Info:    Trying to load font information for TS1+lmtt on input line 602.
 (c:/Users/lukeo/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/lm/ts1lmtt.fd
 File: ts1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
-Overfull \hbox (14.28075pt too wide) detected at line 572
+Overfull \hbox (14.28075pt too wide) detected at line 710
 [][]\T1/lmtt/b/n/10 contour[]\T1/lmtt/m/n/10 ([]x=[]R_grid, []xlab=[][]"R: mean seizure rate among epileptics"[], []xlim=[] []\T1/lmtt/b/n/10 c[]\T1/lmtt/m/n/10 ([]6[],[]10[]), []y=[]f_grid,  
  []
 
 
-Overfull \hbox (303.0299pt too wide) detected at line 579
+Overfull \hbox (303.0299pt too wide) detected at line 717
 [][]\T1/lmtt/b/n/10 hist[]\T1/lmtt/m/n/10 ([]x =[] []\T1/lmtt/b/n/10 as.numeric[]\T1/lmtt/m/n/10 (f_MCMC_samples), []freq =[] []FALSE[] ,[]xlab =[] []"f: proportion of population with epilepsy"[], []ylab=[] []"Probability density"[], []breaks=[][]100[] ) 
  []
 
-[8{c:/Users/lukeo/AppData/Roaming/TinyTeX/texmf-dist/fonts/enc/dvips/lm/lm-ts1.enc}]
-Underfull \vbox (badness 10000) detected at line 608
+
+Overfull \hbox (14.28075pt too wide) detected at line 739
+[]\T1/lmtt/m/n/10 glm_fit []<-[] []\T1/lmtt/b/n/10 glm[]\T1/lmtt/m/n/10 (n_after []\T1/lmtt/b/n/10 ~[] []log[]\T1/lmtt/m/n/10 (glm_r_hat)[]\T1/lmtt/b/n/10 +[]\T1/lmtt/m/n/10 group[]\T1/lmtt/b/n/10 +[][]log[]\T1/lmtt/m/n/10 (glm_r_hat)[]\T1/lmtt/b/n/10 :[]\T1/lmtt/m/n/10 group[]\T1/lmtt/b/n/10 +[][]log[]\T1/lmtt/m/n/10 (age)[]\T1/lmtt/b/n/10 +[][]log[]\T1/lmtt/m/n/10 (weight),  
+ []
+
+[10{c:/Users/lukeo/AppData/Roaming/TinyTeX/texmf-dist/fonts/enc/dvips/lm/lm-ts1.enc}]
+Underfull \vbox (badness 10000) detected at line 760
  []
 
 
-Underfull \vbox (badness 10000) detected at line 608
+Underfull \vbox (badness 10000) detected at line 760
  []
 
-[9]
-Underfull \vbox (badness 10000) detected at line 608
+[11]
+Underfull \vbox (badness 10000) detected at line 760
  []
 
 
-Underfull \vbox (badness 10000) detected at line 608
+Underfull \vbox (badness 10000) detected at line 760
  []
 
-[10] [11] (./ASCW.aux)
+[12] [13] (./ASCW.aux)
  ***********
 LaTeX2e <2026-11-01>
 L3 programming layer <2026-12-02>
  ***********
  ) 
 Here is how much of TeX's memory you used:
- 14139 strings out of 468808
- 228414 string characters out of 5448349
- 717087 words of memory out of 5000000
- 42941 multiletter control sequences out of 15000+600000
- 672829 words of font info for 137 fonts, out of 8000000 for 9000
+ 14187 strings out of 468808
+ 229032 string characters out of 5448349
+ 722371 words of memory out of 5000000
+ 42955 multiletter control sequences out of 15000+600000
+ 673327 words of font info for 143 fonts, out of 8000000 for 9000
  36 hyphenation exceptions out of 8191
- 83i,6n,93p,1001b,505s stack positions out of 10000i,1000n,20000p,200000b,200000s
- <c:/Users/lukeo/AppData/Roaming/TinyTeX/texmf-var/fonts/pk/ljfour/public/bbm/bbm10.600pk><c:/Users/lukeo/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmbx12.pfb><c:/Users/lukeo/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmex10.pfb><c:/Users/lukeo/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmmi10.pfb><c:/Users/lukeo/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmmi5.pfb><c:/Users/lukeo/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmmi7.pfb><c:/Users/lukeo/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmr10.pfb><c:/Users/lukeo/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmr12.pfb><c:/Users/lukeo/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmr17.pfb><c:/Users/lukeo/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmr5.pfb><c:/Users/lukeo/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmr7.pfb><c:/Users/lukeo/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmsy10.pfb><c:/Users/lukeo/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmsy5.pfb><c:/Users/lukeo/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmsy7.pfb><c:/Users/lukeo/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmtk10.pfb><c:/Users/lukeo/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmtko10.pfb><c:/Users/lukeo/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmtt10.pfb><c:/Users/lukeo/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmtti10.pfb><c:/Users/lukeo/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
-Output written on ASCW.pdf (11 pages, 451503 bytes).
+ 83i,9n,93p,1001b,505s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ <c:/Users/lukeo/AppData/Roaming/TinyTeX/texmf-var/fonts/pk/ljfour/public/bbm/bbm10.600pk><c:/Users/lukeo/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmbx12.pfb><c:/Users/lukeo/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmex10.pfb><c:/Users/lukeo/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmmi10.pfb><c:/Users/lukeo/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmmi5.pfb><c:/Users/lukeo/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmmi7.pfb><c:/Users/lukeo/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmr10.pfb><c:/Users/lukeo/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmr12.pfb><c:/Users/lukeo/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmr17.pfb><c:/Users/lukeo/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmr5.pfb><c:/Users/lukeo/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmr7.pfb><c:/Users/lukeo/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmsy10.pfb><c:/Users/lukeo/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmsy5.pfb><c:/Users/lukeo/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmsy7.pfb><c:/Users/lukeo/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmtk10.pfb><c:/Users/lukeo/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmtko10.pfb><c:/Users/lukeo/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmtt10.pfb><c:/Users/lukeo/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmtti10.pfb><c:/Users/lukeo/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb><c:/Users/lukeo/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm7.pfb>
+Output written on ASCW.pdf (13 pages, 476208 bytes).
 PDF statistics:
- 452 PDF objects out of 1000 (max. 8388607)
- 384 compressed objects within 4 object streams
- 176 named destinations out of 1000 (max. 500000)
- 22671 words of extra memory for PDF output out of 24883 (max. 10000000)
+ 509 PDF objects out of 1000 (max. 8388607)
+ 436 compressed objects within 5 object streams
+ 198 named destinations out of 1000 (max. 500000)
+ 22719 words of extra memory for PDF output out of 24883 (max. 10000000)
 
