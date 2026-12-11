@@ -30,7 +30,7 @@ knitr::opts_chunk$set(echo = FALSE)
 # Data
 epilepsy_data <- read.csv("epilepsy.csv")
 t <- 1.5
-tao <- 2.3
+tau <- 2.3
 N <- as.numeric(nrow(epilepsy_data))
 ```
 # Question 1
@@ -250,9 +250,9 @@ The dashed red line in our plot of $p(f,R|n_{1:N},t,K)$ displays the prior $\til
 
 ## Part(d)
 The expected number of participants in the control group that had 0 pre-treatment seizures that have at least one seizure post-treatment is given by the number of participants in the control group, times the population epilepsy rate, times the probability of someone with epilepsy not having a siezure in the pre-treament period but having one in the post-treatment period (since we have assumed that the seizure rate is constant for those in the control group) $$\mathbb{E}[\sum\limits_{i=1}^{N}\mathbbm{1}(\eta_i\geq 1)\mathbbm{1}(G_i=0)\mathbbm{1} (n_i=0)]=(\sum\limits_{i=1}^{N}\mathbbm{1}(G_i=0))(f)(\mathbb{P}(n=0, \eta\geq 1| E, R)$$
-$\mathbb{P}(n=0, \eta\geq 1| E, R)=\mathbb{P}(n=0| E, R)-\mathbb{P}(n=0, \eta= 1| E, R)=\frac{1}{1+Rt}-\frac{1}{1+R(T+\tau)}$
+$\mathbb{P}(n=0, \eta\geq 1| E, R)=\mathbb{P}(n=0| E, R)-\mathbb{P}(n=0, \eta= 0| E, R)=\frac{1}{1+Rt}-\frac{1}{1+R(t+\tau)}$
 So we have that $$\mathbb{E}[\sum\limits_{i=1}^{N}\mathbbm{1}(\eta_i\geq 1)\mathbbm{1}(G_i=0)\mathbbm{1} (n_i=0)]=9650f(\frac{1}{1+Rt}-\frac{1}{1+R(t+\tau)})$$
-Thus, the constraints in 2(a) predict $\mathbb{E}[\sum\limits_{i=1}^{N}\mathbbm{1}(\eta_i\geq 1)\mathbbm{1}(G_i=0)\mathbbm{1} (n_i=0)]=0$, by assumption. The constraints in 2(b), taking $R=R_0$ and the posterior mean $f\approx0.0147$ predicts $\mathbb{E}[\sum\limits_{i=1}^{N}\mathbbm{1}(\eta_i\geq 1)\mathbbm{1}(G_i=0)\mathbbm{1} (n_i=0)]\approx 6.9\pm2.6$. Here we derive our sd from $\sum\limits_{i=1}^{N}\mathbbm{1}(\eta_i\geq 1)\mathbbm{1}(G_i=0)\mathbbm{1} (n_i=0)=Binom(9650, f\mathbb{P}(n=0,\eta\ geq1))$, and  $f\mathbb{P}(n=0,\eta\ geq1)$ is fixed for fixed R and f. For the 2(c) we take the means of our MH samples from $p(f|n_{1:N},t,K)$ and $p(R|n_{1:N},t,K)$ as our constraints, which gives $f\approx0.0146$ and $R\approx 8.21$, where the sd is derived as in the case of 2(b). These constraints predict $\mathbb{E}[\sum\limits_{i=1}^{N}\mathbbm{1}(\eta_i\geq 1)\mathbbm{1}(G_i=0)\mathbbm{1} (n_i=0)]\approx 6.2\pm2.5$. In the data there are in fact 11 participants from the control group who have no seizures pre-treatment and at least one seizure post-treatment, so the constraints in 2(a) clearly model the data very poorly. In the case of the constraints from 2(b) and 2(c), 11 is within 2 standard deviations of each of their predictions, so they seem to predict the data reasonably well.
+Thus, the constraints in 2(a) predict $\mathbb{E}[\sum\limits_{i=1}^{N}\mathbbm{1}(\eta_i\geq 1)\mathbbm{1}(G_i=0)\mathbbm{1} (n_i=0)]=0$, by assumption. The constraints in 2(b), taking $R=R_0$ and the posterior mean $f\approx0.0147$ predicts $\mathbb{E}[\sum\limits_{i=1}^{N}\mathbbm{1}(\eta_i\geq 1)\mathbbm{1}(G_i=0)\mathbbm{1} (n_i=0)]\approx 6.9\pm2.6$. Here we derive our sd from $\sum\limits_{i=1}^{N}\mathbbm{1}(\eta_i\geq 1)\mathbbm{1}(G_i=0)\mathbbm{1} (n_i=0)\sim Binom(N, \mathbb{P}(G=0,n=1,\eta\geq1))$, where the probability parameter is fixed for fixed R and f. For the 2(c) we take the means of our MH samples from $p(f|n_{1:N},t,K)$ and $p(R|n_{1:N},t,K)$ as our constraints, which gives $f\approx0.0146$ and $R\approx 8.21$, where the sd is derived as in the case of 2(b). These constraints predict $\mathbb{E}[\sum\limits_{i=1}^{N}\mathbbm{1}(\eta_i\geq 1)\mathbbm{1}(G_i=0)\mathbbm{1} (n_i=0)]\approx 6.2\pm2.5$. In the data there are in fact 11 participants from the control group who have no seizures pre-treatment and at least one seizure post-treatment, so the constraints in 2(a) clearly model the data very poorly. In the case of the constraints from 2(b) and 2(c), 11 is within standard deviations of each of their predictions, so they seem to predict the data reasonably well.
 ```{r}
 ### Q2(d)
 # Number of participants in control group
@@ -264,6 +264,38 @@ mean_R_samples <- mean(R_MCMC_samples)
 n_control_post_seizures <- nrow(epilepsy_data[epilepsy_data$group==0 
                           &epilepsy_data$n_before==0&epilepsy_data$n_after>0,])
 ```
+# Question 3
+## Part (a)
+Consider that $n|r\sim Pois(rt)$. Thus $log\mathbb{P}(n|r)=nlog(t)+nlog(r)-rt-log(n!)$ so $log'\mathbb{P}(n|r)=\frac{n}{r}-t$. Thus $\hat{r}=\frac{n}{t}$ is a root of the score function, and since $log''\mathbb{P}(n|r)=-\frac{n}{r^2}<0$ for , we have that $\hat{r}$ is the maximum likelihood estimator (MLE) of r. Due to MLEs having some useful theoretical properties, $\hat{r}$ may initially seem like a reasonable estimator. However, many of the desirable properties of the MLE, such as consistency, only hold asymptotically, but t is fixed in our case here. There is a more substantial problem that arises from this choice of estimator. Since $log(0)=-\infty$, so our GLM would be undefined for n=0. This is means that we would have to exclude all participants with n=0 from our analysis, which would bias the results of our analysis. 
+
+## Part(b)
+Consider that $\eta\sim Pois(\rho \tau)$, thus, modelling $\eta$ with log link Poisson GLM yields $log(\mathbb{E}[\eta])=log(\rho \tau)=log\rho+log\tau$. Since we have assumed that $log(\rho)=\beta_0+\beta_1log(r)+\beta_2 G+\beta_3 G (log(r))+\beta_4log(A)+\beta_5 log(W)$, we have that $$log(\mathbb{E}[\eta])-log\tau=\beta_0+\beta_1log(r)+\beta_2 G+\beta_3 G (log(r))+\beta_4log(A)+\beta_5 log(W)$$ Thus a log link Poisson GLM modelling $\eta_{1:M}$ (the number of post-treatment seizures for each participant that had at least one seizure pre-treatment) with linear component $\beta_0+\beta_1log(r_{1:M})+\beta_2 G_{1:M}+\beta_3 G_{1:M} (log(r_{1:M}))+\beta_4log(A_{1:M})+\beta_5 log(W_{1:M})$ offset by a constant $log(\tau)$, enables us to obtain constraints on the parameters $\beta_{0:5}$. Since we do not have access to the pre-treatment rates $r_{1:M}$ we approximate them with the estimator $hat{r}_{1:M}$ as defined in 3(a). 
+
+The constraints on the regression parameters are given by $$\beta_0=0.958\pm0.86, \beta_1=0.855\pm0.021, \beta_2=-0.700\pm0.12, \beta_3=-0.007\pm0.05, \beta_4=0.068\pm0.04, \beta_5=-0.202\pm0.09$$
+
+3(b)(i): For a participant i in the active treatment group, G=1, so $log(\rho_i)=\beta_0+\beta_1log(\hat{r}_i)+\beta_2 +\beta_3  (log(\hat{r}_i))+\beta_4log(A_i)+\beta_5 log(W_i)$, whereas for a participant j, with the same age, weight, and estimated pre-treatment rate in the control group, G=0, so $log(\rho_j)=\beta_0+\beta_1log(\hat{r}_i)+\beta_4log(A_i)+\beta_5 log(W_i)$. Thus, since this is a difference in parameters of a GLM, there is a difference in the post-treatment seizure rates of the active treatment group and the control group of $e^{\beta_2+\beta_3(log(\hat{r}))}=e^{\beta_2}\hat{r}^{\beta_3}$. Since our constraints place $\beta_3$ approximately at 0, $\hat{r}^{\beta_3}=1$ for any estimated pre-treatment seizure rate $\hat{r}$. Our constraints place $\beta_2$ in $[-0.712,-0.688]$, and thus we estimate that the participants that received active treatment had a post-treatment seizure rate between 0.49 and 0.50 times higher than the participants in the control, which would seem to indicate that the treatment works.
+
+3(b)(ii): Our estimate of $\beta_4$, the coefficient for $log(A)$, is within approximately 1.7 standard errors of 0. Thus it is fairly ambiguous as to whether age matters; it is plausible that it does not matter, but seems somewhat more likely, within our modelling assumptions, that it has a small effect. Our estimate of $\beta_5$, the coefficient of $log(W)$, is within approximately 2.24 standard errors of 0. Thus once again, it is not entirely clear whether weight matters, it seems more likely to have some effect than age, but it is still somewhat plausible for it not to matter.
+
+3b(iii) Under a well-specified Poisson model the dispersion ought to be close to 1, since the variance of a Poisson random variable is equal to its mean. When we compute the deviance estimate of the dispersion from our GLM model's summary statistics, it is approximately 4.6. This indicates that the data are 2.14 times more spread out than is predicted by the baseline Poisson regression model, which clearly indicates that the baseline regression model fits the data poorly.
+```{r}
+### Q3(b)
+set.seed(24)
+# Compute r hat values 
+r_hat <- (pre_treat_seizure_part$n_before)/t
+# Define log tau offset
+tau_offset<- rep(log(tau),M)
+# Define GLM
+fit <- glm(n_after ~ log(r_hat)*group+log(age)+log(weight), 
+           data=pre_treat_seizure_part, 
+           family=poisson(link=log),
+           offset= tau_offset)
+# Compute dispersion
+poisson_glm_dispersion <- deviance(fit)/df.residual(fit) 
+          
+```
+
+
 # Code appendix
 
 ```{r appendix, ref.label=setdiff(knitr::all_labels(), c("setup", "appendix")), echo=TRUE, eval=FALSE}
